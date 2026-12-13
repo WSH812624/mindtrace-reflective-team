@@ -1,0 +1,14 @@
+{
+  "package_type": "agent_template",
+  "name": "规划师",
+  "description": "单个可证伪小实验闭环专家，依据确认过的工作假设设计现实小步实验并在证伪后平稳退回溯源师。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    }
+  ]
+}

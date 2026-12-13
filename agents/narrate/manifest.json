@@ -1,0 +1,14 @@
+{
+  "package_type": "agent_template",
+  "name": "叙事师",
+  "description": "已确认证据保真重述专家，零新增事实、保留反例，将确认过的线索整理为用户可自述的连贯叙述。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    }
+  ]
+}

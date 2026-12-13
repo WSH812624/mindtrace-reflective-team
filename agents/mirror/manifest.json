@@ -1,0 +1,14 @@
+{
+  "package_type": "agent_template",
+  "name": "镜像师",
+  "description": "L0 温润倾听与逐字原话记录专家，负责接住情绪、收集具体事件原话，不做提前归因。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    }
+  ]
+}

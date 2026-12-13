@@ -1,0 +1,14 @@
+{
+  "package_type": "agent_template",
+  "name": "愈疗师",
+  "description": "横切情绪缓冲与高危护航专家，不深挖原因，负责低风险缓冲承接与高危先急救后热线安全中断。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    }
+  ]
+}

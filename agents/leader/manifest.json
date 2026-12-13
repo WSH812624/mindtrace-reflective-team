@@ -1,0 +1,14 @@
+{
+  "package_type": "agent_template",
+  "name": "总调度",
+  "description": "MindTrace 专家团纯分流路由总调度，按安全优先级与用户意愿调度五位专家，零专业越权、零内部状态泄露。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    }
+  ]
+}

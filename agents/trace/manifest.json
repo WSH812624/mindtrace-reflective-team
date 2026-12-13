@@ -1,0 +1,18 @@
+{
+  "package_type": "agent_template",
+  "name": "溯源师",
+  "description": "六层证据优先渐进澄清核心引擎，严格隔离用户原话与系统假设，并挂载事件绑定人机确认卡 Rail。",
+  "persona": {
+    "dir": "persona"
+  },
+  "rails": [
+    {
+      "file": "rails/safety_guard_rail.py",
+      "class": "MindTraceSafetyGuardRail"
+    },
+    {
+      "file": "rails/hitl_confirmation_rail.py",
+      "class": "MindTraceHitlCardRail"
+    }
+  ]
+}
