@@ -1,6 +1,6 @@
-# MindTrace 六层认知溯源专家团 (`mindtrace-reflective-team` v1.0.0)
+# MindTrace 六层认知溯源专家团 (`mindtrace-reflective-team` v1.0.1)
 
-面向 **openJiuwen Agentic Hub (`package_type: "agent_group"`)** 的公开契约版多专家协同团队：由 **1 名总调度（Leader）+ 5 名专业角色（镜像师 / 愈疗师 / 溯源师 / 叙事师 / 规划师）** 组成，并原生挂载**零外部依赖的可执行 Python `AgentRail` 安全护栏**。
+面向 **openJiuwen Agentic Hub (`package_type: "agent_group"`)** 的中英双语公开契约版多专家协同团队：由 **1 名总调度（Leader）+ 5 名专业角色（镜像师 / 愈疗师 / 溯源师 / 叙事师 / 规划师）** 组成，完整提供 `*.zh.md` / `*.en.md` 与双语 `instruction`（在 `language="cn"` 与 `language="en"` 宿主下均零告警通过官方加载器），并原生挂载**零外部依赖的可执行 Python `AgentRail` 安全护栏**。
 
 ## 专家团成员与权限收窄边界
 

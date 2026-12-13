@@ -1,6 +1,6 @@
 [project]
 name = "mindtrace-reflective-team"
-version = "1.0.0"
+version = "1.0.1"
 description = "MindTrace Six-Layer Reflective Expert Team (agent_group) for openJiuwen Agentic Hub with executable Python safety and HITL confirmation AgentRails."
 readme = "README.md"
 license = { text = "Apache-2.0" }

@@ -29,7 +29,7 @@ def test_root_agent_group_manifest_conforms_to_agentichub_spec() -> None:
     assert re.fullmatch(r"\d+\.\d+\.\d+", doc["version"])  # 3-part semver without 'v'
     assert doc["agents"] == ["leader", "mirror", "heal", "trace", "narrate", "plan"]
     assert isinstance(doc["display_name"], dict) and doc["display_name"]["zh"] and doc["display_name"]["en"]
-    assert doc["instruction"].strip()
+    assert isinstance(doc["instruction"], dict) and doc["instruction"]["zh"].strip() and doc["instruction"]["en"].strip()
 
     # Avatar PNG exists, has valid PNG magic header, and is under 5MB
     avatar = ROOT / doc["avatar"]
@@ -42,8 +42,9 @@ def test_root_agent_group_manifest_conforms_to_agentichub_spec() -> None:
     for sk in doc["skills"]:
         assert (ROOT / "skills" / sk / "SKILL.md").is_file()
 
-    # Leader AGENT.md exists
-    assert (ROOT / "agents" / "leader" / "AGENT.md").is_file()
+    # Leader bilingual AGENT.zh.md and AGENT.en.md exist
+    assert (ROOT / "agents" / "leader" / "AGENT.zh.md").is_file()
+    assert (ROOT / "agents" / "leader" / "AGENT.en.md").is_file()
 
 
 def test_every_member_agent_manifest_persona_and_real_openjiuwen_rails() -> None:
@@ -60,7 +61,8 @@ def test_every_member_agent_manifest_persona_and_real_openjiuwen_rails() -> None
         mdoc = json.loads(mpath.read_text(encoding="utf-8"))
         assert mdoc["package_type"] == "agent_template"
         pdir = adir / mdoc["persona"]["dir"]
-        assert list(pdir.glob("*.md")), f"missing persona md for {role}"
+        assert list(pdir.glob("*.zh.md")), f"missing zh persona md for {role}"
+        assert list(pdir.glob("*.en.md")), f"missing en persona md for {role}"
 
         assert mdoc.get("rails"), f"{role} should mount at least one safety rail"
         for rspec in mdoc["rails"]:
