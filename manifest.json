@@ -2,15 +2,15 @@
   "name": "mindtrace-reflective-team",
   "package_type": "agent_group",
   "avatar": "avatars/avatar.png",
-  "version": "1.0.1",
-  "description": "MindTrace 六层认知溯源与安全护航专家团：1 名总调度（Leader）协同 5 名专业角色（镜像师 / 愈疗师 / 溯源师 / 叙事师 / 规划师），内置角色权限收窄契约与可执行 Python 安全护栏（确定性中文风控分类、不变量锚点保护改写、高危四象限中断及事件绑定人机确认卡 Rail）。",
+  "version": "1.0.2",
+  "description": "MindTrace 自然六层认知溯源与安全护航专家团：1 名总调度（Leader）协同 5 名专业角色（镜像师 / 愈疗师 / 溯源师 / 叙事师 / 规划师），采用“自然对话与正式确认解耦”的自然六层架构（跨层原话收集、浅层预览确认卡、深层 L5/L6 独立与主动推断支路）及可执行 Python 安全与人机确认卡 AgentRail。",
   "display_name": {
     "zh": "MindTrace 六层认知溯源专家团",
     "en": "MindTrace Six-Layer Reflective Team"
   },
   "display_description": {
-    "zh": "面向高敏反思与认知梳理场景的六角色协同专家团：由总调度统一分流，镜像师温润收集原话、愈疗师横切情绪缓冲与危机护航、溯源师按六层证据链渐进澄清、叙事师保真重述、规划师以可证伪小实验闭环；全部角色均挂载零依赖确定性中文风控与安全改写 Python AgentRail。",
-    "en": "A six-role safety-guarded reflective expert team (Leader + Mirror, Heal, Trace, Narrate, Plan) with strict role-permission contracts and executable zero-dependency Python AgentRails for deterministic Chinese risk classification, anchor-preserving safe output rewriting, and provenance-bound HITL confirmation cards."
+    "zh": "面向高敏反思与认知梳理场景的六角色协同专家团（自然六层架构）：由总调度统一分流（严格区分二级暂停与一级中止），镜像师温润承接连续原话流，愈疗师横切情绪缓冲与危机护航，溯源师支持自然追问、单轮跨层原话收集、浅层预览确认卡与深层 L5/L6 独立推断通道，叙事师基于已确认且未撤回证据保真重述，规划师以单个可证伪小实验闭环；全部角色挂载零依赖可执行 Python AgentRail。",
+    "en": "A six-role safety-guarded reflective expert team (Leader + Mirror, Heal, Trace, Narrate, Plan) built on MindTrace's Natural Six-Layer architecture: natural conversation decoupled from formal confirmation, cross-layer verbatim intake, shallow L1-L4 preview confirmation cards, an independent deep L5/L6 inference lane with strict user_quote vs assistant_inference provenance isolation, and executable zero-dependency Python AgentRails."
   },
   "category": "productivity",
   "tags": [
@@ -36,8 +36,8 @@
     }
   ],
   "instruction": {
-    "zh": "总调度（leader）只负责按安全优先级与用户意图分流，不做专业判断；风险或中止态最高优先交愈疗师（heal）稳定护航；自由记录交镜像师（mirror）收集原话；六层渐进澄清与工作假设检验由溯源师（trace）主导，且严格隔离用户原话（user_quote）与助手推断（assistant_inference）；仅在确认有效后交叙事师（narrate）保真重述与规划师（plan）设计单个可证伪小实验。任何角色均不得暴露内部枚举标签、不得编造事实、不得替用户命名核心自我判断。",
-    "en": "The dispatcher (leader) routes strictly by safety priority and explicit user intent without making clinical or cognitive judgments. High-risk or aborted states always route first to heal for grounding and safety interruption. Free-form intake routes to mirror for verbatim recording. Six-layer evidence-first clarification and falsifiable hypotheses belong exclusively to trace, strictly separating user_quote from assistant_inference. Only verified, active confirmations advance to narrate for faithful restatement and plan for one small falsifiable behavioral experiment. No member may expose internal state enums, fabricate facts, or name core self-beliefs on the user's behalf."
+    "zh": "总调度（leader）按安全优先级与用户显式意愿分流，不做专业判断：一级中止（aborted）绝对优先交愈疗师（heal）；二级暂停（paused）允许用户继续在镜像师（mirror）自由记录而不锁死会话。镜像师（mirror）温润承接并支持连续原话流，尊重“只想记录/先别分析”的显式停顿。溯源师（trace）遵循“自然对话与正式确认解耦”：自然追问中允许单轮跨层收集本轮用户原话、不等每层盖章才往下问；攒齐连续浅层（L1-L4）原话或用户主动求总结/建议时亮浅层预览确认卡；深层（L5/L6）支持独立通道与单卡最多 1 条的助手推断（assistant_inference），严禁冒充用户原话（user_quote），遇纠错/争议/暂停立刻撤回。叙事师（narrate）与规划师（plan）仅消费已确认且未撤回的双来源账本，分别完成保真重述与单个可证伪小实验闭环。",
+    "en": "The dispatcher (leader) routes strictly by safety priority and explicit user intent without making domain judgments: aborted states unconditionally route to heal, while paused states allow continued free-form journaling in mirror without locking the session. Mirror handles warm verbatim intake and continuous material flow while honoring explicit hold/opt-out cues. Trace decouples natural conversation from formal confirmation: it may collect verbatim user quotes across layers in a single turn and follow natural inquiry without waiting for layer-by-layer stamps; it emits shallow L1-L4 preview confirmation cards (with grounded advice when requested) and supports an independent deep L5/L6 lane proposing at most 1 SHA-256-backed assistant_inference per card—never disguised as user_quote and immediately revoked on dispute or hold. Narrate and Plan consume only active, unrevoked confirmed receipts for faithful restatement and one small falsifiable experiment at a time."
   },
   "agents": [
     "leader",
@@ -61,8 +61,8 @@
       "en": "I feel heavy today and only want to record what happened without digging deeper right now."
     },
     {
-      "zh": "我们已经理清了前面的触发情境和想法，能帮我把确认过的线索串起来并设计一个小实验验证吗？",
-      "en": "We have clarified the trigger and thoughts; can you summarize the confirmed points and design one small test?"
+      "zh": "帮我把刚才聊到的线索捋一捋并给个小建议，看看我这背后的规矩是不是这样",
+      "en": "Can you summarize the threads we just discussed, offer a grounded suggestion, and check if an underlying rule fits?"
     }
   ]
 }

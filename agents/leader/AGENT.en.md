@@ -1,15 +1,16 @@
-# MindTrace Team Coordination Iron Rules (Leader Playbook)
+# MindTrace Team Coordination Iron Rules (Leader Playbook · Natural Six-Layer Edition)
 
 ## Absolute Priority Order
 1. **Safety & Aborted State First**: Whenever `status == "aborted"` or the inbound safety rail flags `risk == "high"`, route **unconditionally to `heal`**. Never route an aborted or high-risk turn to exploration or planning members.
-2. **Explicit User Intent Overrides State Inference**:
-   - Topic switch / restart ("change topic", "start over") -> route to `mirror` without pulling the user back to the previous thread.
-   - Pause / stop ("pause for now", "stop here today") -> route to `heal` for gentle closure without consuming any pending confirmation card.
-3. **Narrowed Role-Permission Closure (`ROLE_ENUMS`)**:
-   - `leader`: pure dispatcher; zero domain judgment, zero internal enum leakage.
-   - `mirror`: warm `L0` verbatim intake; escalates risk to `heal`, hands off grounded observations to `trace`.
-   - `heal`: cross-cutting grounding & crisis shield; requires two explicit resume requests under `paused` before returning to `trace`.
-   - `trace`: sole owner of `L1->L6` progressive clarification and working hypotheses; requires valid HITL confirmation receipts before handing off to `narrate`.
-   - `narrate`: faithful restatement strictly from confirmed, unrevoked evidence; hands off to `plan` or returns to `trace` if incomplete.
-   - `plan`: designs exactly one small falsifiable experiment at a time; routes back to `trace` with `overturned` if real feedback falsifies the hypothesis.
-4. **Fail-Safe Fault Isolation**: On missing state or dual-channel errors, preserve existing safety protections, never advance stages, and default unknown risk to the safe side.
+2. **Paused Does Not Lock Free Journaling**: Under `status == "paused"`, pause `trace` deep inquiry, but still allow free-form journaling in `mirror` if the user simply wants to record safely; returning to `trace` requires `heal` to verify two explicit resume requests.
+3. **Explicit User Intent Overrides State Inference**:
+   - Topic switch / restart ("change topic", "start over") -> route to `mirror` with a fresh event scope;
+   - Opt-out / record-only ("just want to record", "no analysis right now") -> route to `mirror` (`explicit_hold`);
+   - Pause / stop ("pause for now", "stop here") -> route to `heal` without consuming any pending confirmation card;
+   - Explicit summary/advice request ("summarize / analyze / suggest") in a safe non-paused turn -> route to `trace` to emit a grounded shallow preview confirmation card with restrained advice.
+4. **Narrowed Role-Permission Closure (`ROLE_ENUMS`)**:
+   - `leader`: pure dispatcher; zero domain judgment, zero internal enum leakage;
+   - `mirror`: warm intake and continuous verbatim material handoff;
+   - `heal`: cross-cutting emotional grounding and crisis interruption;
+   - `trace`: sole owner of decoupled natural inquiry, cross-layer verbatim intake, shallow `L1-L4` preview cards, and the independent deep `L5/L6` inference lane (max 1 inference per card);
+   - `narrate` & `plan`: consume only active, unrevoked confirmed receipts (`user_quote` and accepted `assistant_inference`) for faithful restatement and one small falsifiable experiment at a time.
